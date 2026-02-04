@@ -29,8 +29,8 @@ The Defang CLI can be installed in order of priority:
 1.  curl: `eval "$(curl -fsSL s.defang.io/install)"`
 2.  npm: `npm i defang`
 3.  Homebrew: `brew install DefangLabs/defang/defang`
-4.  Winget for windows installtion: `winget install defang`
-5.  Nix: `nix profile install github:DefangLabs/defang#defang-bin --refresh`
+4.  Winget for Windows installation: `winget install defang`
+5.  Nix: `nix profile install github:DefangLabs/defang#defang-cli --refresh`
 
 Once installed, run `defang --version` to verify the installation was successful, then ask the user to restart the Kiro IDE before proceeding to ## First Steps.
 
@@ -43,9 +43,9 @@ Once installed, run `defang --version` to verify the installation was successful
 
 Once the Defang CLI is installed, the Kiro Power should use the Defang MCP tools instead of the Defang CLI whenever possible.
 
+- When required, pass the absolute working directory to the tools.
 - If the Defang MCP server is not working, use the Defang CLI instead.
 - For help with the Defang CLI, run `defang --help` to view the CLI help documentation.
-
 - Ask the user which cloud provider they want to use (AWS, GCP)
   - If AWS:
     - Use the steering file `deploying-to-aws`
@@ -56,6 +56,7 @@ Once the Defang CLI is installed, the Kiro Power should use the Defang MCP tools
 
 - `deploying-to-aws`: Guide on setting up and deploying to AWS using Defang
 - `deploying-to-gcp`: Guide on setting up and deploying to GCP using Defang
+- `managing-configs`: Guide on creating and listing sensitive config using Defang
 
 # Best Practices
 
@@ -75,3 +76,4 @@ Once the Defang CLI is installed, the Kiro Power should use the Defang MCP tools
 - Avoid underscores in project or service names; use hyphens instead.
 - Use `restart: always` for critical services to ensure they restart on failure.
 - Add a `deploy:` section with resource reservations.
+- Dockerfile is not required: Defang can use Railpack to build containers.
